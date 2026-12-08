@@ -1,0 +1,14 @@
+# QNX Momentics / Eclipse workspace metadata
+.metadata/
+
+# QNX VMware target image (contains 1GB+ memory snapshot, logs, and local keys)
+vm1/
+
+# Build artifacts
+build/
+*.o
+*.d
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
