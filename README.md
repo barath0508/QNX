@@ -1,109 +1,115 @@
-# QNX
+# QNX Neutrino RTOS 8.0 — Lab Assignments & Capstone Project
 
-QNX Neutrino RTOS C programming assignments developed in **QNX Momentics IDE (8.0.3)** and executed on a **QNX x86_64 VMware virtual machine**.
+QNX Neutrino RTOS C programming assignments and final project developed in **QNX Software Development Platform 8.0 / Momentics IDE (8.0.3)** targeting **`x86_64`** on a **QNX 8.0 VMware Virtual Machine**.
+
+---
 
 ## Repository Structure
 
 ```text
 .
-├── Assignment_1/      # Week 1: Hello World on Momentics IDE & QNX VM
-├── Assignment_2_1/    # Week 2.1: Multi-process creation using fork() and wait()
-├── Assignment_2_2/    # Week 2.2: Multi-threaded array summation with POSIX threads
-├── Assignment_2_3/    # Week 2.3: Thread synchronization using a mutex lock
-├── Assignment_2_4/    # Week 2.4: Parallel array slice updates protected by a mutex
-├── Assignment_2_5/    # Week 2.5: Multithreaded state machine with mutex & condition variable
-└── Docs/              # Assignment lab record documents (Assignment_1.docx, Assignment_2.docx)
+├── Assignment_1/            # Week 1: Hello World on Momentics IDE & QNX VM
+├── Assignment_2_1/          # Week 2.1: Multi-process creation using fork() and wait()
+├── Assignment_2_2/          # Week 2.2: Multi-threaded array summation with POSIX threads
+├── Assignment_2_3/          # Week 2.3: Thread synchronization using a mutex lock
+├── Assignment_2_4/          # Week 2.4: Parallel array slice updates protected by a mutex
+├── Assignment_2_5/          # Week 2.5: Multithreaded state machine with mutex & condition variable
+├── Assignment_3_1_Client/   # Week 3.1: QNX message + pulse IPC client ("pulse_server7")
+├── Assignment_3_1_Server/   # Week 3.1: QNX message + pulse IPC server ("pulse_server7")
+├── Assignment_3_2_Client/   # Week 3.2: Synchronous MsgSend() IPC client ("my_server1")
+├── Assignment_3_2_Server/   # Week 3.2: Synchronous MsgReceive()/MsgReply() server ("my_server1")
+├── Assignment_3_3_Client/   # Week 3.3: Named channel message + pulse client ("named_server")
+├── Assignment_3_3_Server/   # Week 3.3: Named channel message + pulse server ("named_server")
+├── Assignment_4_1_Client/   # Week 4.1: Scatter-gather IOV MsgSendv() client ("iov_server")
+├── Assignment_4_1_Server/   # Week 4.1: Scatter-gather IOV MsgReplyv() server ("iov_server")
+├── Assignment_4_2_Client/   # Week 4.2: Multi-code pulse sender client ("pulse_server11")
+├── Assignment_4_2_Server/   # Week 4.2: Multi-code pulse dispatcher server ("pulse_server11")
+├── Assignment_5_Client/     # Week 5: Event notification pulse client ("event_server")
+├── Assignment_5_Server/     # Week 5: Event notification pulse server ("event_server")
+├── Assignment_6_1_Reader/   # Week 6.1: POSIX shared memory reader (/myshm)
+├── Assignment_6_1_Writer/   # Week 6.1: POSIX shared memory writer (/myshm)
+├── Assignment_6_2/          # Week 6.2: Interrupt Service Thread (IST) simulation with timer pulses
+├── Assignment_7_1/          # Week 7.1: Periodic POSIX timer via SIGEV_PULSE_INIT()
+├── Assignment_7_2/          # Week 7.2: Periodic POSIX timer via SIGEV_SIGNAL (SIGALRM)
+├── Assignment_7_3/          # Week 7.3: Read/update CLOCK_REALTIME (clock_gettime / clock_settime)
+├── Assignment_8_1/          # Week 8.1: Basic Character Device Resource Manager (/dev/mydevice)
+├── Assignment_8_2/          # Week 8.2: Character Device Resource Manager with custom io_read() (/dev/myread)
+├── QNX_Sensor_Aggregator/   # Capstone Project: Real-Time Sensor Data Aggregator (IOV >= 64KB, 4-worker pool, async MsgDeliverEvent pulses)
+└── Docs/                    # Assignment lab record documents (Assignment_1.docx – Assignment_8.docx)
 ```
+
+Each folder includes its own `README.md` explaining the **Concept**, **Program**, and **Build & Execution** steps.
 
 ---
 
 ## Programs Overview
 
-### 1. `Assignment_1` — Hello World
-- **Source:** [`Assignment_1/src/Assignment_1.c`](Assignment_1/src/Assignment_1.c)
-- **Objective:** Verify the QNX cross-compilation toolchain and target deployment workflow on both Momentics IDE and the VMware QNX virtual machine.
-- **How it works:**
-  - Prints `"Hello World!!"` to standard output using `printf()` and exits with `0`.
-- **Key Concepts:** QNX Momentics C project setup, `qcc` compilation for `x86_64`, target execution.
+### Week 1–2: Fundamentals, Processes & POSIX Threads
+| Project | Concept | Key APIs | Guide |
+| :--- | :--- | :--- | :--- |
+| `Assignment_1` | Cross-compiled QNX Hello World | `printf()` | [`Assignment_1/README.md`](Assignment_1/README.md) |
+| `Assignment_2_1` | Multi-process creation & reaping | `fork()`, `getpid()`, `getppid()`, `wait()` | [`Assignment_2_1/README.md`](Assignment_2_1/README.md) |
+| `Assignment_2_2` | Parallel array summation (2 threads) | `pthread_create()`, `pthread_join()` | [`Assignment_2_2/README.md`](Assignment_2_2/README.md) |
+| `Assignment_2_3` | Race-condition protection via mutex | `pthread_mutex_init/lock/unlock/destroy()` | [`Assignment_2_3/README.md`](Assignment_2_3/README.md) |
+| `Assignment_2_4` | Parallel 4-thread array slice updates | `pthread_create()`, `pthread_mutex_t` | [`Assignment_2_4/README.md`](Assignment_2_4/README.md) |
+| `Assignment_2_5` | State machine synchronization | `pthread_cond_init/wait/signal/destroy()` | [`Assignment_2_5/README.md`](Assignment_2_5/README.md) |
 
----
+### Week 3–5: QNX Native IPC, IOVs & Event Pulses
+| Client / Server Pair | Concept | Service Name / Key APIs | Guides |
+| :--- | :--- | :--- | :--- |
+| `Assignment_3_1` | Sync message + async pulse IPC | `"pulse_server7"`, `name_attach/open`, `MsgSend/Pulse` | [Client](Assignment_3_1_Client/README.md) · [Server](Assignment_3_1_Server/README.md) |
+| `Assignment_3_2` | Basic Send/Receive/Reply | `"my_server1"`, `MsgSend()`, `MsgReceive()`, `MsgReply()` | [Client](Assignment_3_2_Client/README.md) · [Server](Assignment_3_2_Server/README.md) |
+| `Assignment_3_3` | Named channel message + pulse | `"named_server"`, `MsgSend()`, `MsgSendPulse()` | [Client](Assignment_3_3_Client/README.md) · [Server](Assignment_3_3_Server/README.md) |
+| `Assignment_4_1` | Scatter-gather IOV transfer | `"iov_server"`, `SETIOV()`, `MsgSendv()`, `MsgReplyv()` | [Client](Assignment_4_1_Client/README.md) · [Server](Assignment_4_1_Server/README.md) |
+| `Assignment_4_2` | Multi-code pulse dispatching | `"pulse_server11"`, `MsgSendPulse()`, `struct _pulse` | [Client](Assignment_4_2_Client/README.md) · [Server](Assignment_4_2_Server/README.md) |
+| `Assignment_5` | Multi-event pulse notification | `"event_server"`, `EVENT1..3`, `MsgSendPulse()` | [Client](Assignment_5_Client/README.md) · [Server](Assignment_5_Server/README.md) |
 
-### 2. `Assignment_2_1` — Multi-Process Creation (`fork()` & `wait()`)
-- **Source:** [`Assignment_2_1/src/Assignment_2_1.c`](Assignment_2_1/src/Assignment_2_1.c)
-- **Objective:** Create multiple child processes using `fork()`, print process IDs in parent and child processes, delay the parent for 5 seconds, and ensure clean child termination.
-- **How it works:**
-  - Runs a loop 3 times calling `fork()`.
-  - Each child process (`pid == 0`) prints its own PID via `getpid()` and its parent's PID via `getppid()`, then immediately returns `0` so child processes do not spawn further children.
-  - The parent process prints its PID, sleeps for 5 seconds (`sleep(5)`), reaps all child processes using `while (wait(NULL) > 0);`, and prints `"Parent terminated"`.
-- **Key APIs:** `fork()`, `getpid()`, `getppid()`, `sleep()`, `wait()`.
+### Week 6–8: Shared Memory, Timers, Clocks & Resource Managers
+| Project | Concept | Key APIs / Resource | Guide |
+| :--- | :--- | :--- | :--- |
+| `Assignment_6_1` | POSIX Shared Memory IPC (`"/myshm"`) | `shm_open()`, `ftruncate()`, `mmap()`, `shm_unlink()` | [Reader](Assignment_6_1_Reader/README.md) · [Writer](Assignment_6_1_Writer/README.md) |
+| `Assignment_6_2` | Interrupt Service Thread (IST) pulse simulation | `ChannelCreate()`, `ConnectAttach()`, `SIGEV_PULSE_INIT()`, `timer_create()` | [`Assignment_6_2/README.md`](Assignment_6_2/README.md) |
+| `Assignment_7_1` | Periodic timer via QNX pulses | `SIGEV_PULSE_INIT()`, `MsgReceivePulse()` | [`Assignment_7_1/README.md`](Assignment_7_1/README.md) |
+| `Assignment_7_2` | Periodic timer via `SIGALRM` signal | `SIGEV_SIGNAL`, `signal()`, `pause()` | [`Assignment_7_2/README.md`](Assignment_7_2/README.md) |
+| `Assignment_7_3` | Read/set system real-time clock | `clock_gettime()`, `clock_settime()` | [`Assignment_7_3/README.md`](Assignment_7_3/README.md) |
+| `Assignment_8_1` | Character device resource manager (`/dev/mydevice`) | `dispatch_create()`, `resmgr_attach()`, `dispatch_handler()` | [`Assignment_8_1/README.md`](Assignment_8_1/README.md) |
+| `Assignment_8_2` | Resource manager with custom `io_read()` (`/dev/myread`) | `iofunc_read_verify()`, `SETIOV()`, `_IO_SET_READ_NBYTES()` | [`Assignment_8_2/README.md`](Assignment_8_2/README.md) |
 
----
-
-### 3. `Assignment_2_2` — Multi-Threaded Array Summation (`pthread_create` & `pthread_join`)
-- **Source:** [`Assignment_2_2/src/Assignment_2_2.c`](Assignment_2_2/src/Assignment_2_2.c)
-- **Objective:** Split array processing across multiple POSIX threads and wait for all threads to finish in the main thread.
-- **How it works:**
-  - Defines a 10-element integer array `a[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}`.
-  - Spawns 2 threads (`t[0]`, `t[1]`), passing each thread its partition index (`0` or `1`).
-  - Thread 1 sums indices `0..4` (`15`), and Thread 2 sums indices `5..9` (`40`), printing each partial sum.
-  - The main thread waits for both threads using `pthread_join()` before printing `"All threads completed"`.
-- **Key APIs:** `pthread_create()`, `pthread_join()`.
-
----
-
-### 4. `Assignment_2_3` — Thread Synchronization Using a Mutex Lock
-- **Source:** [`Assignment_2_3/src/Assignment_2_3.c`](Assignment_2_3/src/Assignment_2_3.c)
-- **Objective:** Prevent race conditions when multiple threads update a shared counter concurrently.
-- **How it works:**
-  - Initializes a shared counter `count = 0` and a mutex `pthread_mutex_t lock` via `pthread_mutex_init()`.
-  - Creates 2 threads (`t1`, `t2`), each executing 1,000 iterations.
-  - Inside each iteration, the thread acquires the mutex (`pthread_mutex_lock`), increments `count++`, and releases the mutex (`pthread_mutex_unlock`).
-  - After `pthread_join()` completes for both threads, `main()` prints `Final Count = 2000` and destroys the mutex with `pthread_mutex_destroy()`.
-- **Key APIs:** `pthread_mutex_init()`, `pthread_mutex_lock()`, `pthread_mutex_unlock()`, `pthread_mutex_destroy()`.
-
----
-
-### 5. `Assignment_2_4` — Parallel Array Updates Protected by a Mutex
-- **Source:** [`Assignment_2_4/src/Assignment_2_4.c`](Assignment_2_4/src/Assignment_2_4.c)
-- **Objective:** Create 4 threads that each update a 250-byte partition of a 1,000-byte array while guarding updates with a mutex lock.
-- **How it works:**
-  - Declares a shared `char a[1000]` buffer and a `pthread_mutex_t lock`.
-  - Spawns 4 threads (`t[0..3]`), passing each thread its index `n` (`0..3`).
-  - Each thread acquires `lock`, fills its 250-byte slice (`a[n*250]` through `a[(n+1)*250 - 1]`) with `n + 1`, prints `"Thread <n+1> completed"`, and releases `lock`.
-  - The main thread joins all 4 threads, prints `"All 4 threads completed"`, and destroys the mutex.
-- **Key APIs:** `pthread_create()`, `pthread_join()`, `pthread_mutex_lock()`, `pthread_mutex_unlock()`.
-
----
-
-### 6. `Assignment_2_5` — Multithreaded State Machine (Mutex & Condition Variables)
-- **Source:** [`Assignment_2_5/src/Assignment_2_5.c`](Assignment_2_5/src/Assignment_2_5.c)
-- **Objective:** Implement a synchronized state machine coordinated between a main thread and a worker thread using a mutex and a POSIX condition variable.
-- **How it works:**
-  - Tracks shared `state` across three states: `0` (`IDLE`), `1` (`RUNNING`), and `2` (`COMPLETED`), protected by `pthread_mutex_t lock` and `pthread_cond_t cond`.
-  - `main()` prints `"State: IDLE"`, creates worker thread `t`, locks `lock`, sets `state = 1`, prints `"State: RUNNING"`, signals `cond` (`pthread_cond_signal`), and waits in a loop (`while (state != 2) pthread_cond_wait(&cond, &lock)`).
-  - The worker waits while `state == 0` (`pthread_cond_wait`), prints `"Worker: Running"`, transitions `state = 2`, signals `cond` back to `main()`, and unlocks `lock`.
-  - `main()` resumes, prints `"State: COMPLETED"`, unlocks `lock`, joins `t`, and destroys both the mutex and condition variable.
-- **Key APIs:** `pthread_cond_init()`, `pthread_cond_wait()`, `pthread_cond_signal()`, `pthread_cond_destroy()`.
+### Capstone Project: `QNX_Sensor_Aggregator`
+- **Directory:** [`QNX_Sensor_Aggregator/`](QNX_Sensor_Aggregator/README.md)
+- **Executables:** `sensor_server`, `sensor_client`, `test_sensor`, `test_processor`, `test_protocol`
+- **Overview:** Full industrial multi-sensor aggregation system featuring:
+  - QNX Native IPC (`name_attach()`, `name_open()` with 10-second `CLOCK_MONOTONIC` connection timeout)
+  - Multi-part scatter-gather IOV transfers (`>= 65,536` bytes via `MsgSendv()`, `MsgReceivev()`, `MsgReadv()`, `MsgReplyv()`) with CRC-32 validation
+  - Persistent 4-worker POSIX thread pool + completion aggregator (`pthread_mutex_t`, `pthread_cond_t`)
+  - Statistical aggregation (Avg, Min, Max), boundary-exact Moving Average filter, configurable Anomaly Detection, and nanosecond timing telemetry
+  - Genuine asynchronous completion notifications using QNX 8.0 secure registered pulse events (`MsgRegisterEvent()`, `MsgVerifyEvent()`, `MsgDeliverEvent()`, `MsgReceivePulse()`)
+  - Full documentation and 29-section ECE report in [`QNX_Sensor_Aggregator/docs/PROJECT_REPORT.md`](QNX_Sensor_Aggregator/docs/PROJECT_REPORT.md)
 
 ---
 
 ## Building & Running
 
-Each assignment includes a QNX `Makefile` targeting `x86_64` (`qcc -Vgcc_ntox86_64`) by default (`BUILD_PROFILE ?= debug`).
-
-### Using QNX SDP CLI (with QNX environment sourced)
-```sh
-cd Assignment_2_5
+### Build from Windows Command Line (QNX SDP 8.0)
+```bat
+call C:\Users\Barath\qnx800\qnxsdp-env.bat
+cd <ProjectDirectory>
 make all
-# Binary output: build/x86_64-debug/Assignment_2_5
 ```
-
-To clean build outputs:
-```sh
+Clean build artifacts:
+```bat
 make clean
 ```
 
-### Using QNX Momentics IDE
-1. Open the workspace in QNX Momentics IDE (`8.0.3`).
-2. Build the desired project (`Assignment_1` or `Assignment_2_1`–`Assignment_2_5`).
-3. Run or debug on your configured QNX `x86_64` VMware target.
+### Run on QNX VMware Target (Single Terminal Example)
+For client-server or resource-manager pairs when working inside a single VMware console:
+```sh
+./<ServerBinary> &
+./<ClientBinary>
+```
+*(Or open two SSH windows from Windows via `ssh -m hmac-sha2-256 qnxuser@192.168.177.131` with default `mkqnximage` password `qnxuser`.)*
+
+### Using QNX Momentics IDE (8.0.3)
+1. Open `C:\Users\Barath\ide-8.0.3-workspace` in QNX Momentics IDE.
+2. Build the desired project (for `QNX_Sensor_Aggregator`, import it via **File → Import → Existing Projects into Workspace**).
+3. Run/debug against your QNX `x86_64` VMware target (`vm1` / `vm2` via `qconn` port `8000`).
