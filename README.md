@@ -35,7 +35,7 @@ QNX Neutrino RTOS C programming assignments and final project developed in **QNX
 ├── Assignment_8_1/          # Week 8.1: Basic Character Device Resource Manager (/dev/mydevice)
 ├── Assignment_8_2/          # Week 8.2: Character Device Resource Manager with custom io_read() (/dev/myread)
 ├── QNX_Sensor_Aggregator/   # Capstone Project: Real-Time Sensor Data Aggregator (IOV >= 64KB, 4-worker pool, async MsgDeliverEvent pulses)
-└── Docs/                    # Assignment lab record documents (Assignment_1.docx – Assignment_8.docx)
+└── Docs/                    # Lab record & project Word documents (Assignment_1.docx – Assignment_8.docx, QNX_Sensor_Aggregator_*.docx)
 ```
 
 Each folder includes its own `README.md` explaining the **Concept**, **Program**, and **Build & Execution** steps.
@@ -85,6 +85,8 @@ Each folder includes its own `README.md` explaining the **Concept**, **Program**
   - Statistical aggregation (Avg, Min, Max), boundary-exact Moving Average filter, configurable Anomaly Detection, and nanosecond timing telemetry
   - Genuine asynchronous completion notifications using QNX 8.0 secure registered pulse events (`MsgRegisterEvent()`, `MsgVerifyEvent()`, `MsgDeliverEvent()`, `MsgReceivePulse()`)
   - Full documentation and 29-section ECE report in [`QNX_Sensor_Aggregator/docs/PROJECT_REPORT.md`](QNX_Sensor_Aggregator/docs/PROJECT_REPORT.md)
+  - Assignment-style Word document: [`Docs/QNX_Sensor_Aggregator_Assignment.docx`](Docs/QNX_Sensor_Aggregator_Assignment.docx)
+  - Complete 29-section Word Project Report: [`Docs/QNX_Sensor_Aggregator_Project_Report.docx`](Docs/QNX_Sensor_Aggregator_Project_Report.docx)
 
 ---
 

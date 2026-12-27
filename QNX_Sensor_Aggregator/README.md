@@ -110,5 +110,7 @@ cd /tmp/sensor_agg
 - [Testing & Verification Matrix](docs/testing.md)
 - [User Manual](docs/user_manual.md)
 - [Full ECE Project Report (29 Sections)](docs/PROJECT_REPORT.md)
+- [Word Assignment Record (`Docs/QNX_Sensor_Aggregator_Assignment.docx`)](../Docs/QNX_Sensor_Aggregator_Assignment.docx)
+- [Word Project Report (`Docs/QNX_Sensor_Aggregator_Project_Report.docx`)](../Docs/QNX_Sensor_Aggregator_Project_Report.docx)
 - [Requirements Compliance Checklist](PROJECT_REQUIREMENTS.md)
 - [Development Status Log](DEVELOPMENT_STATUS.md)
